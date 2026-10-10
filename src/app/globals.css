@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-ink: #0b1424;
+  --color-panel: #141f33;
+  --color-raised: #1b2943;
+  --color-line: #2a3a57;
+  --color-mist: #dce5f2;
+  --color-dim: #8fa1bf;
+  --color-signal: #f5b544;
+  --color-signal-ink: #2b1b00;
+  --color-danger: #f0616d;
+  --color-ok: #4ade9b;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-body: var(--font-figtree), system-ui, sans-serif;
+}
+
+:root { color-scheme: dark; }
+
+body {
+  min-height: 100vh;
+  /* Uses public/map.png. The gradient still works if the image is missing. */
+  background-image: linear-gradient(rgba(11, 20, 36, 0.88), rgba(11, 20, 36, 0.95)), url('/map.png');
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+@utility page { margin-inline: auto; width: 100%; max-width: 72rem; padding-inline: 1rem; }
+@utility eyebrow { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-signal); }
+@utility card { @apply rounded-2xl border border-line bg-panel/90 p-5 shadow-xl shadow-black/20 backdrop-blur sm:p-7; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition-colors; }
+@utility btn-primary { @apply btn bg-signal text-signal-ink hover:bg-amber-300; }
+@utility btn-ghost { @apply btn border border-line text-mist hover:bg-raised; }
+
+@layer base {
+  button:not(:disabled), [role='button']:not(:disabled), summary { cursor: pointer; }
+}
+
+@utility field-label { display: block; margin-bottom: 0.375rem; font-size: 0.875rem; font-weight: 500; color: var(--color-dim); }
+@utility field-input {
+  @apply w-full rounded-xl border border-line bg-raised px-4 py-3 text-mist placeholder:text-dim/70;
+  &[aria-invalid='true'] { @apply border-danger; }
+}
+@utility field-error { margin-top: 0.375rem; font-size: 0.875rem; color: var(--color-danger); }
+@utility btn-danger { @apply btn bg-danger text-white hover:bg-red-500; }
+
+@keyframes step-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@utility step-enter { animation: step-in 0.22s ease-out; }
+
+@keyframes shimmer { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+@utility skeleton { @apply rounded-xl bg-raised; animation: shimmer 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .step-enter, .skeleton { animation: none; }
+}
