@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RideIn - Ride Booking Platform with Weather Integration
 
-## Getting Started
+Welcome to **RideIn**, a ride-booking platform that allows users to book rides between locations with real-time weather updates for both the pickup and destination. This web application provides a smooth booking experience, and updates users on weather conditions for enhanced travel planning.
 
-First, run the development server:
+## Table of Contents
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- [Live Demo](#live-demo)
+- [Features](#features)
+- [API Integration](#api-integration)
+- [Technologies](#technologies)
+- [Screenshots](#screenshots)
+- [Installation & Setup](#installation--setup)
+- [Environment Variables](#environment-variables)
+- [Usage](#usage)
+- [Contributing](#contributing)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Live Demo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+You can access the live application here: (https://ride-booking.vercel.app/)
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+- Book a ride with a specific pickup and destination.
+- Real-time weather updates for both pickup and destination locations.
+- Form validation to ensure accurate and complete ride information.
+- Mobile-friendly design and responsive layout for all devices.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Integration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+RideIn integrates with the **OpenWeatherMap API** to provide live weather updates for the selected pickup and destination locations.
 
-## Deploy on Vercel
+- **API Name**: OpenWeatherMap API
+- **API Documentation**: [OpenWeatherMap API](https://openweathermap.org/api)
+- **API Key**: You'll need your own API key to run this project locally.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Technologies
+
+- **Frontend**: React.js, Tailwind CSS
+- **Backend**: Vercel (for deployment)
+- **Weather API**: OpenWeatherMap
+- **State Management**: React Context API
+- **Forms and Validations**: React hooks (`useState`, `useEffect`)
+- **Notifications**: React Toastify
+- **Deployment**: Vercel
+
+## Screenshots
+
+### Main Booking Screen:
+![image alt](https://github.com/Johnfavour/Ride-Booking/blob/38dabbc503c009126f7f468c2a674a0145a7ccac/ride1.png)
+
+![image alt](https://github.com/Johnfavour/Ride-Booking/blob/8b44292041d027c5c8726636a61b4871feecfd1d/ride%20(2).png)
+
+
+## Installation & Setup
+
+To run the RideIn project locally, follow these steps:
+
+### Install the React vite app
+
+Make sure you have the following installed:
+- Vite (or use `npm init vite@latest` to create a Vite project)
+
+### Step-by-Step Setup
+
+1. **Clone the repository:**
+
+   ```bash
+   git clone https://github.com/Johnfavour/Ride-Booking.git
+   cd Ride-booking
+2. **Install dependencies:**
+   npm install
+
+3. **Environment Variables:**
+
+You need to create a `.env` file at the root of the project with the following variable. For Vite-based projects, environment variables are prefixed with VITE_, like the following example below
+
+VITE_MY_API_KEY=your_openweathermap_api_key   
+
+
+
