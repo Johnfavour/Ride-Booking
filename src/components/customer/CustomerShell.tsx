@@ -154,8 +154,8 @@ export function CustomerShell({
               <Image
                 src="/ride.png"
                 alt=""
-                width={32}
-                height={20}
+                width={150}
+                height={50}
                 className="h-5 w-auto shrink-0"
               />
               <span className="whitespace-nowrap">
@@ -226,8 +226,8 @@ export function CustomerShell({
               <Image
                 src="/ride.png"
                 alt=""
-                width={32}
-                height={20}
+                width={150}
+                height={50}
                 className="h-5 w-auto"
               />
               <span>

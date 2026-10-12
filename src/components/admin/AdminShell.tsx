@@ -57,7 +57,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="page flex flex-wrap items-center justify-between gap-3 py-3">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2 font-display text-xl font-extrabold tracking-tight">
-              <Image src="/ride.png" alt="" width={32} height={20} className="h-5 w-auto" />
+              <Image src="/ride.png" alt="" width={150} height={50} className="h-5 w-auto" />
               <span>Ride<span className="text-signal">In</span></span>
             </Link>
             <span className="rounded-full bg-raised px-2.5 py-0.5 text-xs font-semibold text-dim">Admin</span>

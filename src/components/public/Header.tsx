@@ -17,7 +17,7 @@ export function Header() {
     <div onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
       <header className="page flex items-center justify-between py-4">
         <Link href="/" className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight">
-          <Image src="/ride.png" alt="" width={32} height={20} className="h-5 w-auto" />
+          <Image src="/ride.png" alt="" width={150} height={50} className="h-5 w-auto" />
           <span>Ride<span className="text-signal">In</span></span>
         </Link>
 
