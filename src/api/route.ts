@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const lat = Number(searchParams.get('lat'));
   const lon = Number(searchParams.get('lon'));
-  const apiKey = process.env.VITE_API_KEY;
+  const apiKey = process.env.OPENWEATHER_API_KEY;
 
   if (
     !searchParams.has('lat') ||
@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
   }
 
   if (!apiKey) {
-    console.error('Missing VITE_API_KEY environment variable.');
+    console.error('Missing OPENWEATHER_API_KEY environment variable.');
 
     return NextResponse.json(
       { error: 'Weather service is not configured.' },

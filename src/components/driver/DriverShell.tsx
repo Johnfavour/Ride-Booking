@@ -326,16 +326,16 @@ export function DriverShell({
 
           {/* Footer links */}
           <div className="shrink-0 space-y-2 border-t border-line p-3">
-            <Link
+            {/* <Link
               href="/customer/dashboard"
               onClick={closeSidebar}
               className="flex items-center rounded-lg px-3 py-3 text-sm font-medium text-dim transition-colors hover:bg-raised/60 hover:text-mist"
             >
               Switch to rider view
-            </Link>
+            </Link> */}
 
             <p className="px-3 text-xs text-dim">
-              RideIn driver dashboard
+              Every rides starts with you
             </p>
           </div>
         </aside>
