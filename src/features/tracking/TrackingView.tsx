@@ -10,7 +10,8 @@ import { PHASE_MS, STEPS, driverFor, type ActivePhase, type Phase } from '@/lib/
 import { useAccount } from '@/store/useAccount';
 import { useBookings } from '@/store/useBookings';
 import type { Booking } from '@/types/booking';
-import { RouteMap } from './RouteMap';
+// import { RouteMap } from './RouteMap';
+import { LiveMap } from '@/components/map/LiveMap';
 
 const TICK = 100;
 
@@ -125,9 +126,9 @@ function Tracker({ booking }: { booking: Booking }) {
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="card" aria-label="Route">
-          <RouteMap phase={phase} progress={progress} />
+          <LiveMap pickup={booking.pickup} destination={booking.destination} phase={phase} progress={progress} routeKey={booking.id} />
           <p className="mt-3 text-sm text-dim">
-            Demo mode: this trip is simulated and takes about 30 seconds. The route is schematic, not a real map.
+            Demo mode: this trip is simulated and takes about 30 seconds. The route follows real roads, but the driver and car are not live.
           </p>
         </section>
 

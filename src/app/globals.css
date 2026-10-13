@@ -55,3 +55,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .step-enter, .skeleton { animation: none; }
 }
+
+/* Leaflet map, tinted to match the dark theme */
+.dark-map.leaflet-container { background: #0b1424; font-family: inherit; }
+.dark-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.7); }
+.dark-map .leaflet-control-attribution { background: rgba(11, 20, 36, 0.85); color: #8fa1bf; }
+.dark-map .leaflet-control-attribution a { color: #f5b544; }
+.dark-map .leaflet-bar a { background: #1b2943; color: #dce5f2; border-color: #2a3a57; }
+.dark-map .leaflet-bar a:hover { background: #2a3a57; }

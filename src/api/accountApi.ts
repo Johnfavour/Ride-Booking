@@ -36,15 +36,14 @@ export const accountApi = {
     return fresh;
   },
   async save(data: AccountData): Promise<void> {
+    write(KEY, data); // persist first, then simulate network latency
     await wait(150);
-    write(KEY, data);
   },
 };
 
 /** Wipes every piece of demo data and starts fresh. */
 export async function resetAll(): Promise<void> {
-  await wait(300);
   remove(KEY);
   bookingApi.clear();
+  await wait(300);
 }
-

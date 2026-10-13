@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { reversePlace, searchPlaces } from '@/lib/geocode';
 import { useDebounce } from '@/hooks/useDebounce';
 import type { Place } from '@/types/booking';
@@ -25,8 +25,15 @@ export function LocationInput({ label, value, onChange, onBlur, error, placehold
   const [loading, setLoading] = useState(false);
   const [lookupError, setLookupError] = useState('');
   const debounced = useDebounce(query, 450);
+  // Set when a suggestion is picked: the debounced text is briefly stale, and must not trigger another search.
+  const skipNextSearch = useRef(false);
 
   useEffect(() => {
+    if (skipNextSearch.current) {
+      skipNextSearch.current = false;
+      setOptions([]);
+      return;
+    }
     if (debounced.trim().length < 3 || debounced === value?.label) {
       setOptions([]);
       return;
@@ -50,6 +57,7 @@ export function LocationInput({ label, value, onChange, onBlur, error, placehold
   }, [debounced, value?.label]);
 
   const select = (p: Place) => {
+    skipNextSearch.current = true;
     setQuery(p.label);
     setOpen(false);
     onChange(p);
@@ -118,6 +126,7 @@ export function LocationInput({ label, value, onChange, onBlur, error, placehold
         placeholder={placeholder}
         value={query}
         onChange={(e) => {
+          skipNextSearch.current = false;
           setQuery(e.target.value);
           if (value) onChange(undefined);
         }}

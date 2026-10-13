@@ -4,6 +4,7 @@ import { useFormContext, useWatch } from 'react-hook-form';
 import { computeFare, estimateMinutes, roadDistanceKm, TIERS } from '@/lib/fare';
 import { formatNaira } from '@/lib/format';
 import type { BookingFormValues } from './schema';
+import { LiveMap } from '@/components/map/LiveMap';
 
 /** Live trip card beside the form. */
 export function TripSummary() {
@@ -18,6 +19,11 @@ export function TripSummary() {
       aria-label="Trip summary"
     >
       <h2 className="font-display text-lg font-bold">Your trip</h2>
+      {ready && (
+        <div className="mt-4">
+          <LiveMap pickup={pickup} destination={destination} phase="idle" progress={0} routeKey="preview" heightClass="h-44" />
+        </div>
+      )}
       <ol className="mt-4 space-y-3 border-l-2 border-line pl-4">
         <li>
           <p className="text-sm text-dim">Pickup</p>

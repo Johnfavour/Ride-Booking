@@ -10,7 +10,8 @@ import { COMMISSION } from '@/lib/driver';
 import { TIERS } from '@/lib/fare';
 import { formatClock, formatNaira } from '@/lib/format';
 import { useDriver } from '@/store/useDriver';
-import { RouteMap } from '@/features/tracking/RouteMap';
+// import { RouteMap } from '@/features/tracking/RouteMap';
+import { LiveMap } from '@/components/map/LiveMap';
 import type { ActiveTrip, CompletedTrip } from '@/types/driver';
 
 const TICK = 100;
@@ -116,12 +117,15 @@ function ActiveTripPanel({ trip, onArrive, onStart, onComplete, onCancel }: Pane
       <PageHeader title="Current trip" description={`${request.pickup.label} to ${request.destination.label}`} />
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         <section className="card" aria-label="Route">
-          <RouteMap
+          <LiveMap
+            pickup={request.pickup}
+            destination={request.destination}
             phase={phase === 'in_trip' ? 'in_trip' : 'arriving'}
             progress={progress}
+            routeKey={request.id}
             label={phase === 'in_trip' ? 'Driving the rider to the destination' : 'Driving to the pickup point'}
           />
-          <p className="mt-3 text-sm text-dim">Demo mode: the drive is simulated and the route is schematic, not a real map.</p>
+          <p className="mt-3 text-sm text-dim">Demo mode: the drive is simulated. The route follows real roads.</p>
         </section>
 
         <div className="space-y-6">

@@ -18,8 +18,8 @@ export const driverApi = {
     return { ...DEFAULT_DRIVER, ...read<Partial<DriverData>>(KEY, {}) };
   },
   async save(data: DriverData): Promise<void> {
+    write(KEY, data); // persist first, then simulate network latency
     await wait(150);
-    write(KEY, data);
   },
   clear() {
     remove(KEY);

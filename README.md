@@ -141,4 +141,3 @@ Built in from the start rather than added at the end: skip links, native `<dialo
 ## Deployment
 
 Deployed on Vercel. Add `WEATHER_API_KEY` under **Settings → Environment Variables** and redeploy.
-

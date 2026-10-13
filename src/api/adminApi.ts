@@ -16,14 +16,14 @@ export const adminApi = {
     return fresh;
   },
   async save(data: AdminData): Promise<void> {
+    write(KEY, data); // persist first, then simulate network latency
     await wait(150);
-    write(KEY, data);
   },
   /** Throws away every change and generates a new platform relative to today. */
   async reset(): Promise<AdminData> {
-    await wait(300);
     const fresh = generatePlatform(makeRng(Date.now()), new Date());
     write(KEY, fresh);
+    await wait(300);
     return fresh;
   },
 };

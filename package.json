@@ -3,15 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "test": "vitest run"
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint",
+  "test": "vitest run",
+  "typecheck": "tsc --noEmit",
+  "test:e2e": "playwright test --project=chromium",
+  "test:e2e:ui": "playwright test --project=chromium --ui",
+  "screenshots": "playwright test --project=screenshots"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
     "framer-motion": "^14.0.0",
+    "leaflet": "^1.9.4",
     "lucide-react": "^1.52.0",
     "next": "16.3.8",
     "react": "19.2.8",
@@ -22,7 +27,9 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.0",
     "@tailwindcss/postcss": "^4",
+    "@types/leaflet": "^1.9.22",
     "@types/node": "^22.20.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
