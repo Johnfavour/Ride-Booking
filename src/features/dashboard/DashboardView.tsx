@@ -74,7 +74,11 @@ export function DashboardView() {
                 <p className="font-semibold">{stats.next.pickup.label} <span className="text-dim">to</span> {stats.next.destination.label}</p>
                 <p className="text-sm text-dim">{formatWhen(stats.next.date, stats.next.time)} · {formatRelative(stats.next.date, stats.next.time)}</p>
               </div>
-              <WeatherLine title="Forecast at pickup" place={stats.next.pickup} date={stats.next.date} time={stats.next.time} />
+              <div className="grid gap-3 sm:grid-cols-2">
+                <WeatherLine title="Forecast at pickup" place={stats.next.pickup} date={stats.next.date} time={stats.next.time} />
+                <WeatherLine title="Forecast at destination" place={stats.next.destination} date={stats.next.date} time={stats.next.time} />
+              </div>
+              {/* <WeatherLine title="Forecast at pickup" place={stats.next.pickup} date={stats.next.date} time={stats.next.time} /> */}
               <div className="flex flex-wrap gap-2">
                 <Link href={`/customer/tracking/${stats.next.id}`} className="btn-primary px-4 py-1.5 text-sm">Track</Link>
                 <Link href={`/customer/book/${stats.next.id}`} className="btn-ghost px-4 py-1.5 text-sm">Edit</Link>

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET } from './route';
 
 const SECRET = 'sk-test-1234567890';
-const NAMES = ['WEATHER_API_KEY', 'VITE_API_KEY', 'VITE_MY_API_KEY'];
+const NAMES = ['OPENWEATHER_API_KEY'];
 
 const owm = {
   list: [
@@ -28,60 +28,59 @@ afterEach(() => {
 
 describe('input validation', () => {
   it.each(['lat=abc&lon=3', 'lat=91&lon=3', 'lat=6&lon=181', 'lat=6', 'lon=3', 'lat=&lon=3', 'lat=6&lon=', ''])('rejects %s with 400', async (qs) => {
-    process.env.WEATHER_API_KEY = SECRET;
+    process.env.OPENWEATHER_API_KEY = SECRET;
     expect((await call(qs)).status).toBe(400);
   });
 });
 
+
 describe('finding the API key', () => {
-  it('answers 503 with a clear message when no key is set', async () => {
+  it('uses OPENWEATHER_API_KEY', async () => {
+    process.env.OPENWEATHER_API_KEY = SECRET;
+    mockFetch(ok());
+
+    expect((await call()).status).toBe(200);
+
+    const url = String(
+      (fetch as ReturnType<typeof vi.fn>).mock.calls[0][0],
+    );
+
+    expect(url).toContain(`appid=${SECRET}`);
+  });
+
+  it('trims whitespace around the API key', async () => {
+    process.env.OPENWEATHER_API_KEY = `  ${SECRET}\n`;
+    mockFetch(ok());
+
+    expect((await call()).status).toBe(200);
+
+    const url = String(
+      (fetch as ReturnType<typeof vi.fn>).mock.calls[0][0],
+    );
+
+    expect(url).toContain(`appid=${SECRET}`);
+    expect(url).not.toContain('%20');
+  });
+
+  it('treats an empty API key as missing', async () => {
+    process.env.OPENWEATHER_API_KEY = '   ';
+
     const res = await call();
+
     expect(res.status).toBe(503);
     expect((await res.json()).error).toMatch(/not configured/i);
   });
 
-  it('uses WEATHER_API_KEY', async () => {
-    process.env.WEATHER_API_KEY = SECRET;
-    mockFetch(ok());
-    await call();
-    expect(String((fetch as ReturnType<typeof vi.fn>).mock.calls[0][0])).toContain(`appid=${SECRET}`);
-  });
+  it('answers 503 when no API key is set', async () => {
+    const res = await call();
 
-  it('falls back to the old VITE_API_KEY', async () => {
-    process.env.VITE_API_KEY = SECRET;
-    mockFetch(ok());
-    expect((await call()).status).toBe(200);
-    expect(String((fetch as ReturnType<typeof vi.fn>).mock.calls[0][0])).toContain(`appid=${SECRET}`);
-  });
-
-  it('falls back to VITE_MY_API_KEY (the name in the old README)', async () => {
-    process.env.VITE_MY_API_KEY = SECRET;
-    mockFetch(ok());
-    expect((await call()).status).toBe(200);
-  });
-
-  it('prefers WEATHER_API_KEY over the Vite names', async () => {
-    process.env.WEATHER_API_KEY = SECRET;
-    process.env.VITE_API_KEY = 'old-key';
-    mockFetch(ok());
-    await call();
-    const url = String((fetch as ReturnType<typeof vi.fn>).mock.calls[0][0]);
-    expect(url).toContain(`appid=${SECRET}`);
-    expect(url).not.toContain('old-key');
-  });
-
-  it('skips an empty value and trims stray whitespace', async () => {
-    process.env.WEATHER_API_KEY = '   ';
-    process.env.VITE_API_KEY = `  ${SECRET}\n`;
-    mockFetch(ok());
-    await call();
-    const url = String((fetch as ReturnType<typeof vi.fn>).mock.calls[0][0]);
-    expect(url.endsWith(`appid=${SECRET}`)).toBe(true); // trimmed: no spaces or newline encoded in
+    expect(res.status).toBe(503);
+    expect((await res.json()).error).toMatch(/not configured/i);
   });
 });
 
 describe('a successful forecast', () => {
-  beforeEach(() => { process.env.WEATHER_API_KEY = SECRET; });
+  beforeEach(() => { process.env.OPENWEATHER_API_KEY = SECRET; });
 
   it('returns trimmed, rounded slots', async () => {
     mockFetch(ok());
@@ -114,7 +113,7 @@ describe('a successful forecast', () => {
 });
 
 describe('when OpenWeatherMap misbehaves', () => {
-  beforeEach(() => { process.env.WEATHER_API_KEY = SECRET; });
+  beforeEach(() => { process.env.OPENWEATHER_API_KEY = SECRET; });
 
   it('reports a rejected key clearly', async () => {
     mockFetch(new Response('{}', { status: 401 }));
