@@ -5,8 +5,16 @@ test('a driver goes online, accepts a ride and completes the trip', async ({ pag
   await mockExternalServices(page);
   await page.goto('/driver/dashboard');
 
-  await page.getByRole('switch', { name: 'Offline' }).click();
-  await expect(page.getByRole('switch', { name: 'Online' })).toBeChecked();
+  const availabilitySwitch = page.getByRole('switch', {
+    name: 'Driver availability',
+  });
+
+  await expect(availabilitySwitch).toBeEnabled({ timeout: 15_000 });
+  await expect(availabilitySwitch).toHaveAttribute('aria-checked', 'false');
+
+  await availabilitySwitch.click();
+
+  await expect(availabilitySwitch).toHaveAttribute('aria-checked', 'true');
 
   // The simulated dispatch sends a request within a few seconds.
   await page.getByRole('link', { name: 'View request' }).first().click({ timeout: 20_000 });
