@@ -19,7 +19,7 @@ describe('fetchRoute', () => {
   });
 
   it('asks OSRM with lon,lat order and full geojson geometry', async () => {
-    const fetchMock = vi.fn((_url: string) => respond(osrm([[3.3711, 6.5095], [3.4723, 6.4478]])));
+    const fetchMock = vi.fn(() => respond(osrm([[3.3711, 6.5095], [3.4723, 6.4478]])));
     vi.stubGlobal('fetch', fetchMock);
     await fetchRoute(A, B);
     const url = String(fetchMock.mock.calls[0][0]);

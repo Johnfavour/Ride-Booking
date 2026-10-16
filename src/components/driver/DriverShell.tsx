@@ -27,7 +27,7 @@ export function DriverShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  // const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const load = useDriver((s) => s.load);
   const loaded = useDriver((s) => s.loaded);
@@ -35,6 +35,9 @@ export function DriverShell({
   const setOnline = useDriver((s) => s.setOnline);
   const request = useDriver((s) => s.request);
   const trip = useDriver((s) => s.trip);
+  const [sidebarPath, setSidebarPath] = useState<string | null>(null);
+
+  const sidebarOpen = sidebarPath === pathname;
 
   useEffect(() => {
     void load();
@@ -43,9 +46,9 @@ export function DriverShell({
   useRequestGenerator();
 
   // Close the drawer whenever navigation changes.
-  useEffect(() => {
-    setSidebarOpen(false);
-  }, [pathname]);
+  // useEffect(() => {
+  //   setSidebarOpen(false);
+  // }, [pathname]);
 
   // Lock background scrolling while the drawer is open.
   useEffect(() => {
@@ -60,7 +63,7 @@ export function DriverShell({
   }, [sidebarOpen]);
 
   const closeSidebar = useCallback(() => {
-    setSidebarOpen(false);
+    setSidebarPath(null);
   }, []);
 
   // Support closing the drawer with Escape.
@@ -112,7 +115,7 @@ export function DriverShell({
           aria-current={active ? 'page' : undefined}
           onClick={closeSidebar}
         >
-          <span className="min-w-0 break-words">{item.label}</span>
+          <span className="min-w-0 wrap-break-words">{item.label}</span>
 
           {item.href.endsWith('incoming') && request && dot('New request')}
 
@@ -136,7 +139,7 @@ export function DriverShell({
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
-              onClick={() => setSidebarOpen(true)}
+              onClick={() => setSidebarPath(pathname)}
               className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-mist transition-colors hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal lg:hidden"
               aria-label="Open driver navigation"
               aria-expanded={sidebarOpen}

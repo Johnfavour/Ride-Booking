@@ -31,30 +31,58 @@ export function LocationInput({ label, value, onChange, onBlur, error, placehold
   useEffect(() => {
     if (skipNextSearch.current) {
       skipNextSearch.current = false;
-      setOptions([]);
       return;
     }
-    if (debounced.trim().length < 3 || debounced === value?.label) {
-      setOptions([]);
+
+    if (
+      debounced.trim().length < 3 ||
+      debounced === value?.label
+    ) {
       return;
     }
+
     const ctrl = new AbortController();
-    setLoading(true);
-    setLookupError('');
-    searchPlaces(debounced, ctrl.signal)
-      .then((r) => {
-        setOptions(r);
+
+    // Start the search asynchronously so state updates do not
+    // happen synchronously inside the effect.
+    Promise.resolve()
+      .then(() => {
+        if (ctrl.signal.aborted) return undefined;
+
+        setLoading(true);
+        setLookupError('');
+
+        return searchPlaces(debounced, ctrl.signal);
+      })
+      .then((results) => {
+        if (!results || ctrl.signal.aborted) return;
+
+        setOptions(results);
         setOpen(true);
         setActive(-1);
       })
-      .catch((e: Error) => {
-        if (e.name !== 'AbortError') setLookupError(e.message);
+      .catch((error: unknown) => {
+        if (
+          !ctrl.signal.aborted &&
+          error instanceof Error &&
+          error.name !== 'AbortError'
+        ) {
+          setLookupError(error.message);
+        }
       })
       .finally(() => {
-        if (!ctrl.signal.aborted) setLoading(false);
+        if (!ctrl.signal.aborted) {
+          setLoading(false);
+        }
       });
+
     return () => ctrl.abort();
   }, [debounced, value?.label]);
+
+
+  const canShowOptions =
+    debounced.trim().length >= 3 &&
+    debounced !== value?.label;
 
   const select = (p: Place) => {
     skipNextSearch.current = true;
@@ -128,6 +156,9 @@ export function LocationInput({ label, value, onChange, onBlur, error, placehold
         onChange={(e) => {
           skipNextSearch.current = false;
           setQuery(e.target.value);
+          setOptions([]);
+          setActive(-1);
+
           if (value) onChange(undefined);
         }}
         onKeyDown={onKeyDown}
@@ -137,7 +168,7 @@ export function LocationInput({ label, value, onChange, onBlur, error, placehold
         }}
       />
       {loading && <p className="mt-1.5 text-sm text-dim" role="status">Searching…</p>}
-      {open && options.length > 0 && (
+      {open && canShowOptions && options.length > 0 && (
         <ul id={listId} role="listbox" className="absolute z-20 mt-1 w-full overflow-hidden rounded-xl border border-line bg-raised shadow-2xl">
           {options.map((o, i) => (
             <li

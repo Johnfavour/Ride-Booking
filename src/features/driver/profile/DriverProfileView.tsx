@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z } from 'zod';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
@@ -49,11 +49,14 @@ function ProfileForm({ profile }: { profile: DriverProfile }) {
   const historyCount = useDriver((s) => s.history.length);
   const [confirmClear, setConfirmClear] = useState(false);
 
-  const { register, control, handleSubmit, watch, reset, formState: { errors, isDirty, isSubmitting } } = useForm<DriverProfile>({
+  const { register, control, handleSubmit, reset, formState: { errors, isDirty, isSubmitting } } = useForm<DriverProfile>({
     resolver: zodResolver(schema),
     defaultValues: profile,
   });
-  const name = watch('name');
+  const name = useWatch({
+    control,
+    name: 'name',
+  });
 
   const onSubmit = handleSubmit((v) => {
     const saved = { ...v, plate: v.plate.toUpperCase() };

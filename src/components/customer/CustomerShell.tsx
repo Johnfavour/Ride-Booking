@@ -31,7 +31,7 @@ export function CustomerShell({
 }) {
   const pathname = usePathname();
 
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  // const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const loadAccount = useAccount((s) => s.load);
   const loadBookings = useBookings((s) => s.load);
@@ -39,6 +39,13 @@ export function CustomerShell({
   const unread = useAccount(
     (s) => s.notifications.filter((n) => !n.read).length
   );
+  const [sidebarPath, setSidebarPath] = useState<string | null>(null);
+
+  const sidebarOpen = sidebarPath === pathname;
+
+  const closeSidebar = useCallback(() => {
+    setSidebarPath(null);
+  }, []);
 
   useEffect(() => {
     void loadAccount();
@@ -46,9 +53,10 @@ export function CustomerShell({
   }, [loadAccount, loadBookings]);
 
   // Close the mobile sidebar whenever the route changes.
-  useEffect(() => {
-    setSidebarOpen(false);
-  }, [pathname]);
+  // useEffect(() => {
+  //   setSidebarOpen(false);
+  // }, [pathname]);
+  
 
   // Prevent background scrolling while the mobile sidebar is open.
   useEffect(() => {
@@ -63,9 +71,9 @@ export function CustomerShell({
   }, [sidebarOpen]);
 
   // Close the sidebar with the Escape key.
-  const closeSidebar = useCallback(() => {
-    setSidebarOpen(false);
-  }, []);
+  // const closeSidebar = useCallback(() => {
+  //   setSidebarOpen(false);
+  // }, []);
 
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -138,7 +146,7 @@ export function CustomerShell({
             {/* Hamburger: visible below the large breakpoint */}
             <button
               type="button"
-              onClick={() => setSidebarOpen(true)}
+              onClick={() => setSidebarPath(pathname)}
               className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-mist transition-colors hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal lg:hidden"
               aria-label="Open customer navigation"
               aria-expanded={sidebarOpen}

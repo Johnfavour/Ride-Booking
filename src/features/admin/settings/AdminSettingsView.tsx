@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z } from 'zod';
 import { ConfirmDialog } from '@/components/shared/ConfirmDialog';
@@ -44,11 +44,14 @@ function SettingsForm({ settings }: { settings: PlatformSettings }) {
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
 
-  const { register, control, handleSubmit, watch, reset, formState: { errors, isDirty, isSubmitting } } = useForm<PlatformSettings>({
+  const {control, register, handleSubmit, reset, formState: { errors, isDirty, isSubmitting } } = useForm<PlatformSettings>({
     resolver: zodResolver(schema),
     defaultValues: settings,
   });
-  const surge = watch('surgeEnabled');
+  const surge = useWatch({
+    control,
+    name: 'surgeEnabled',
+  });
 
   const onSubmit = handleSubmit((v) => {
     update(v);

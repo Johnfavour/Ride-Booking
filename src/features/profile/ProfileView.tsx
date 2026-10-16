@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { z } from 'zod';
 import { PageHeader } from '@/components/shared/PageHeader';
@@ -38,11 +38,14 @@ export function ProfileView() {
 
 function ProfileForm({ profile }: { profile: Profile }) {
   const updateProfile = useAccount((s) => s.updateProfile);
-  const { register, handleSubmit, watch, reset, formState: { errors, isDirty, isSubmitting } } = useForm<Profile>({
+  const { control, register, handleSubmit, reset, formState: { errors, isDirty, isSubmitting } } = useForm<Profile>({
     resolver: zodResolver(profileSchema),
     defaultValues: profile,
   });
-  const name = watch('name');
+  const name = useWatch({
+    control,
+    name: 'name',
+  });
 
   const onSubmit = handleSubmit((v) => {
     updateProfile(v);

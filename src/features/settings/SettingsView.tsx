@@ -8,6 +8,7 @@ import { TIERS } from '@/lib/fare';
 import { useAccount } from '@/store/useAccount';
 import type { Settings } from '@/types/account';
 import type { RideTier } from '@/types/booking';
+import { useRouter } from 'next/navigation';
 
 type ToggleKey = 'rideUpdates' | 'weatherAlerts' | 'promotions';
 
@@ -18,6 +19,7 @@ const TOGGLES: { key: ToggleKey; label: string; hint: string }[] = [
 ];
 
 function Switch({ id, checked, onChange, label, hint }: { id: string; checked: boolean; onChange: (v: boolean) => void; label: string; hint: string }) {
+ 
   return (
     <div className="flex items-start justify-between gap-4 py-4">
       <div>
@@ -40,6 +42,7 @@ function Switch({ id, checked, onChange, label, hint }: { id: string; checked: b
 }
 
 export function SettingsView() {
+  const router = useRouter();
   const loaded = useAccount((s) => s.loaded);
   const settings = useAccount((s) => s.settings);
   const updateSettings = useAccount((s) => s.updateSettings);
@@ -51,7 +54,7 @@ export function SettingsView() {
   const doReset = async () => {
     setResetting(true);
     await resetAll();
-    window.location.assign('/customer/dashboard'); // full reload so every store starts clean
+    router.push('/customer/dashboard'); // full reload so every store starts clean
   };
 
   return (

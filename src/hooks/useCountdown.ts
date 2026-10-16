@@ -6,8 +6,11 @@ export function useCountdown(expiresAt?: number): number {
 
   useEffect(() => {
     if (!expiresAt) return;
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 250);
+
+    const t = setInterval(() => {
+      setNow(Date.now());
+    }, 250);
+
     return () => clearInterval(t);
   }, [expiresAt]);
 

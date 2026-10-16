@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm , useWatch} from 'react-hook-form';
 import { z } from 'zod';
 import { toISODate } from '@/lib/datetime';
 import type { PromoInput } from '@/store/useAdmin';
@@ -46,11 +46,14 @@ interface Props {
 }
 
 export function PromotionForm({ initial, editing, onSubmit, onCancel }: Props) {
-  const { register, handleSubmit, watch, setError, formState: { errors, isSubmitting } } = useForm<PromoFormValues>({
+  const {control, register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<PromoFormValues>({
     resolver: zodResolver(promoSchema),
     defaultValues: initial,
   });
-  const type = watch('type');
+  const type = useWatch({
+    control,
+    name: 'type',
+  });
 
   const submit = handleSubmit((v) => {
     const error = onSubmit({ ...v, code: v.code.toUpperCase() });
