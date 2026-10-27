@@ -120,7 +120,7 @@ function BookingForm({ initial, editId }: { initial: Partial<BookingFormValues>;
         noValidate
         className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_300px]"
         onSubmit={(e) => {
-          e.preventDefault(); // Enter must advance the step, never book early
+          e.preventDefault(); 
           if (step < LAST) void next();
           else void submit(e);
         }}
