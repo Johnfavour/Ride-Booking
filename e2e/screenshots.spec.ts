@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { chooseLocation, mockExternalServices } from './helpers';
+import { chooseLocation, mockExternalServices, seedSession } from './helpers';
 
 /** Regenerates docs/screenshots for the README. Run with `npm run screenshots` (it needs internet for map tiles). */
 const OUT = path.join(__dirname, '..', 'docs', 'screenshots');
@@ -34,31 +34,34 @@ function seededBookings() {
   ];
 }
 
+const riderData = () => ({
+  'ridein:bookings:v2': seededBookings(),
+  'ridein:account:v1': {
+    profile: { name: 'Chidera Okeke', email: 'chidera@example.com', phone: '+234 801 234 5678', emergencyName: '', emergencyPhone: '' },
+    notifications: [
+      { id: 'n1', kind: 'ride', title: 'Ride booked', body: 'Yaba, Lagos to Lekki Phase 1, Lagos.', createdAt: new Date().toISOString(), read: false },
+      { id: 'n2', kind: 'weather', title: 'Rain expected for your ride', body: 'Ikeja, Lagos. Allow extra time.', createdAt: new Date().toISOString(), read: false },
+    ],
+  },
+});
+
 test.beforeEach(async ({ page }) => {
   // Real tiles and routes for the maps; fake place search and weather so the run is predictable.
   await mockExternalServices(page, { tiles: false, routing: false });
-  await page.addInitScript(
-    ({ bookings, account }) => {
-      if (!localStorage.getItem('ridein:bookings:v2')) localStorage.setItem('ridein:bookings:v2', JSON.stringify(bookings));
-      if (!localStorage.getItem('ridein:account:v1')) localStorage.setItem('ridein:account:v1', JSON.stringify(account));
-    },
-    {
-      bookings: seededBookings(),
-      account: {
-        profile: { name: 'Chidera Okeke', email: 'chidera@example.com', phone: '+234 801 234 5678', emergencyName: '', emergencyPhone: '' },
-        notifications: [
-          { id: 'n1', kind: 'ride', title: 'Ride booked', body: 'Yaba, Lagos to Lekki Phase 1, Lagos.', createdAt: new Date().toISOString(), read: false },
-          { id: 'n2', kind: 'weather', title: 'Rain expected for your ride', body: 'Ikeja, Lagos. Allow extra time.', createdAt: new Date().toISOString(), read: false },
-        ],
-      },
-    },
-  );
 });
 
 test('public and rider screens', async ({ page }) => {
+  // Signed out first: the home page and the sign-up form.
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await shot(page, 'home');
+
+  await page.goto('/signup?role=rider');
+  await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible();
+  await shot(page, 'sign-up');
+
+  // Then sign in as a rider who already has rides. The session applies to every page loaded after this.
+  await seedSession(page, 'rider', riderData());
 
   await page.goto('/customer/dashboard');
   await expect(page.getByRole('heading', { name: 'Next ride' })).toBeVisible();
@@ -85,6 +88,8 @@ test('public and rider screens', async ({ page }) => {
 });
 
 test('driver screens', async ({ page }) => {
+  await seedSession(page, 'driver');
+
   await page.goto('/driver/dashboard');
   await page.getByRole('button', { name: 'Load sample trips' }).click();
   await expect(page.getByRole('heading', { name: 'Last 7 days' })).toBeVisible();
