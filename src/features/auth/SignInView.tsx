@@ -43,16 +43,30 @@ export function SignInView() {
     router.replace(safeNext(next, result.user.role));
   });
 
-  const useDemo = async (role: Role) => {
+//   const useDemo = async (role: Role) => {
+//     setFormError('');
+//     setDemoBusy(role);
+//     const result = await signInDemo(role);
+//     if (!result.ok) {
+//       setDemoBusy(null);
+//       return setFormError(result.error);
+//     }
+//     router.replace(safeNext(next, result.user.role));
+//   };
+
+    const handleDemoSignIn = async (role: Role) => {
     setFormError('');
     setDemoBusy(role);
+
     const result = await signInDemo(role);
+
     if (!result.ok) {
-      setDemoBusy(null);
-      return setFormError(result.error);
+        setDemoBusy(null);
+        return setFormError(result.error);
     }
+
     router.replace(safeNext(next, result.user.role));
-  };
+    };
 
   if (ready && user) {
     return <p role="status" className="card text-center text-dim">Taking you to your dashboard…</p>;
@@ -90,10 +104,10 @@ export function SignInView() {
         <h2 id="demo-title" className="font-display text-base font-bold">Just looking around?</h2>
         <p className="mt-1 text-sm text-dim">Skip the form and explore with a ready-made demo account.</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <button type="button" className="btn-ghost" onClick={() => void useDemo('rider')} disabled={busy}>
+          <button type="button" className="btn-ghost" onClick={() => void handleDemoSignIn('rider')} disabled={busy}>
             {demoBusy === 'rider' ? 'Opening…' : 'Use demo rider'}
           </button>
-          <button type="button" className="btn-ghost" onClick={() => void useDemo('driver')} disabled={busy}>
+          <button type="button" className="btn-ghost" onClick={() => void handleDemoSignIn('driver')} disabled={busy}>
             {demoBusy === 'driver' ? 'Opening…' : 'Use demo driver'}
           </button>
         </div>
