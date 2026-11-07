@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { mockExternalServices } from './helpers';
+import { mockExternalServices, seedSession } from './helpers';
 
 test('a driver goes online, accepts a ride and completes the trip', async ({ page }) => {
   await mockExternalServices(page);
+  await seedSession(page, 'driver'); 
   await page.goto('/driver/dashboard');
 
   const availabilitySwitch = page.getByRole('switch', {
@@ -39,7 +40,9 @@ test('a driver goes online, accepts a ride and completes the trip', async ({ pag
 });
 
 test('sample data fills the driver dashboard', async ({ page }) => {
+  await seedSession(page, 'driver');
   await page.goto('/driver/dashboard');
+  
   await page.getByRole('button', { name: 'Load sample trips' }).click();
   await expect(page.getByRole('heading', { name: 'Last 7 days' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Recent trips' })).toBeVisible();

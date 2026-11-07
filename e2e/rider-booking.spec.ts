@@ -1,14 +1,17 @@
 import { expect, test } from '@playwright/test';
-import { chooseLocation, mockExternalServices } from './helpers';
+import { chooseLocation, mockExternalServices, seedSession } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await mockExternalServices(page);
+  await seedSession(page, 'rider'); // the rider area needs an account
 });
 
-test('the home page leads into the booking flow', async ({ page }) => {
+test('a signed-in rider goes straight from the home page to booking', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Book a ride');
-  await page.getByRole('link', { name: 'Book a ride' }).first().click();
+  const book = page.getByRole('link', { name: 'Book a ride' }).first();
+  await expect(book).toHaveAttribute('href', '/customer/book'); // the link adapts once the session is read
+  await book.click();
   await expect(page).toHaveURL(/\/customer\/book/);
   await expect(page.getByRole('heading', { name: 'Where are you going?' })).toBeVisible();
 });

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { mockExternalServices } from './helpers';
+import { mockExternalServices, seedSession } from './helpers';
 
 const ROUTES = [
   '/', '/about', '/safety', '/help',
@@ -17,6 +17,8 @@ for (const route of ROUTES) {
   test(`${route} loads without errors`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
+    if (route.startsWith('/customer')) await seedSession(page, 'rider');
+    if (route.startsWith('/driver')) await seedSession(page, 'driver');
     const response = await page.goto(route);
     expect(response?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

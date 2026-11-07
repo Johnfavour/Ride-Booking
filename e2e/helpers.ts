@@ -33,6 +33,33 @@ export async function mockExternalServices(page: Page, options: { tiles?: boolea
   if (tiles) await page.route('https://tile.openstreetmap.org/**', (route) => route.fulfill({ contentType: 'image/png', body: PNG }));
 }
 
+export type E2eRole = 'rider' | 'driver';
+
+const account = (id: string, name: string, email: string, role: E2eRole) =>
+  ({ id, name, email, phone: '+2348012345678', role, salt: '', hash: '', createdAt: '2026-01-01T00:00:00.000Z' });
+
+export const E2E_USERS = {
+  rider: account('u-e2e-rider', 'E2E Rider', 'rider@e2e.test', 'rider'),
+  driver: account('u-e2e-driver', 'E2E Driver', 'driver@e2e.test', 'driver'),
+};
+
+/**
+ * Starts the test already signed in, so it can go straight to the page under test.
+ * `data` pre-fills that account's personal storage (keyed the way the app keys it: base key + account id).
+ */
+export async function seedSession(page: Page, role: E2eRole, data: Record<string, unknown> = {}) {
+  await page.addInitScript(
+    ({ user, data }) => {
+      localStorage.setItem('ridein:auth:users:v1', JSON.stringify([user]));
+      localStorage.setItem('ridein:auth:session:v1', JSON.stringify({ userId: user.id }));
+      for (const [key, value] of Object.entries(data)) {
+        if (!localStorage.getItem(`${key}:${user.id}`)) localStorage.setItem(`${key}:${user.id}`, JSON.stringify(value));
+      }
+    },
+    { user: E2E_USERS[role], data },
+  );
+}
+
 /** Types into a location field and picks the first matching suggestion. */
 export async function chooseLocation(page: Page, label: string, query: string, option: RegExp) {
   await page.getByLabel(label, { exact: true }).fill(query);
