@@ -8,6 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { initials } from '@/lib/format';
+import { useAuth } from '@/store/useAuth';
 import { useAccount } from '@/store/useAccount';
 import { useBookings } from '@/store/useBookings';
 
@@ -35,7 +36,12 @@ export function CustomerShell({
 
   const loadAccount = useAccount((s) => s.load);
   const loadBookings = useBookings((s) => s.load);
-  const name = useAccount((s) => s.profile.name);
+  // const name = useAccount((s) => s.profile.name);
+  const profileName = useAccount((s) => s.profile.name);
+  const authName = useAuth((s) => s.user?.name);
+  const signOut = useAuth((s) => s.signOut);
+  const name = profileName || authName || '';
+
   const unread = useAccount(
     (s) => s.notifications.filter((n) => !n.read).length
   );
@@ -172,21 +178,13 @@ export function CustomerShell({
             </Link>
           </div>
 
-          <Link
-            href="/customer/profile"
-            className="flex shrink-0 items-center gap-2 text-sm text-dim transition-colors hover:text-mist"
-          >
-            <span className="hidden sm:inline">
-              {name || 'Guest'}
-            </span>
-
-            <span
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-signal font-bold text-signal-ink"
-              aria-hidden="true"
-            >
-              {initials(name)}
-            </span>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/customer/profile" className="flex items-center gap-2 text-sm text-dim hover:text-mist">
+              <span className="hidden sm:inline">{name || 'Guest'}</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-signal font-bold text-signal-ink" aria-hidden="true">{initials(name)}</span>
+            </Link>
+            <button type="button" onClick={signOut} className="btn-ghost px-3 py-1.5 text-sm">Sign out</button>
+          </div>
         </div>
       </header>
 

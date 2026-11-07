@@ -5,7 +5,9 @@ export interface Faq {
 }
 
 export const FAQS: Faq[] = [
-  { category: 'Booking', q: 'How do I book a ride?', a: 'Open Book a ride, choose your pickup and destination, pick a date and time, choose a ride type and confirm. You see the fare estimate before you book.' },
+  { category: 'Account', q: 'Do I need an account to book a ride?', a: 'Yes. Choose Book a ride, create a free rider account, and you go straight to your dashboard. If you have been here before, sign in instead.' },
+  { category: 'Account', q: 'Can I be a rider and a driver?', a: 'Each account is either a rider or a driver, chosen when you sign up. To do both, create a second account with a different email address.' },
+  { category: 'Booking', q: 'How do I book a ride?', a: 'Choose Drive with RideIn, create a driver account with your details and your car, and you go straight to the driver dashboard.'},
   { category: 'Booking', q: 'Can I book a ride for someone else?', a: 'Yes. Enter their pickup point and add a note for the driver with their name and a contact detail.' },
   { category: 'Booking', q: 'How far ahead can I schedule a ride?', a: 'Rides must be booked at least 15 minutes ahead. Weather forecasts are available for trips up to five days away.' },
   { category: 'Fares', q: 'How is my fare calculated?', a: 'Your fare is a base amount for the ride type plus a per-kilometre charge for the estimated road distance. Busy hours (7 to 10 am and 4 to 8 pm) and late nights (10 pm to 5 am) add a small adjustment, shown as its own line before you confirm.' },

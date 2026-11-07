@@ -8,16 +8,17 @@ import { PageHeader } from '@/components/shared/PageHeader';
 import { initials } from '@/lib/format';
 import { useAccount } from '@/store/useAccount';
 import type { Profile } from '@/types/account';
+import { isValidPhone, PHONE_MESSAGE } from '@/lib/validation';
 
-const PHONE = /^\+?[0-9 ]{7,15}$/;
+// const PHONE = /^\+?[0-9 ]{7,15}$/;
 
 const profileSchema = z
   .object({
     name: z.string().trim().min(2, 'Enter your full name').max(60),
     email: z.string().trim().email('Enter a valid email address'),
-    phone: z.string().trim().regex(PHONE, 'Enter a valid phone number'),
+    phone: z.string().trim().refine(isValidPhone, PHONE_MESSAGE),
     emergencyName: z.string().trim().max(60),
-    emergencyPhone: z.string().trim().refine((v) => v === '' || PHONE.test(v), 'Enter a valid phone number'),
+    emergencyPhone: z.string().trim().refine((v) => v === '' || isValidPhone(v), PHONE_MESSAGE),
   })
   .superRefine((v, ctx) => {
     if (v.emergencyName && !v.emergencyPhone) ctx.addIssue({ code: 'custom', path: ['emergencyPhone'], message: 'Add a phone number for your emergency contact' });

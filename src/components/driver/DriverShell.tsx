@@ -9,6 +9,7 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useRequestGenerator } from '@/hooks/useRequestGenerator';
 import { formatNaira } from '@/lib/format';
+import { useAuth } from '@/store/useAuth';
 import { useDriver } from '@/store/useDriver';
 
 const NAV = [
@@ -35,6 +36,7 @@ export function DriverShell({
   const setOnline = useDriver((s) => s.setOnline);
   const request = useDriver((s) => s.request);
   const trip = useDriver((s) => s.trip);
+  const signOut = useAuth((s) => s.signOut);
   const [sidebarPath, setSidebarPath] = useState<string | null>(null);
 
   const sidebarOpen = sidebarPath === pathname;
@@ -171,12 +173,7 @@ export function DriverShell({
           </div>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-            <Link
-              href="/customer/dashboard"
-              className="hidden text-sm text-dim transition-colors hover:text-mist md:inline"
-            >
-              Rider view
-            </Link>
+            <button type="button" onClick={signOut} className="btn-ghost px-3 py-1.5 text-sm">Sign out</button>
 
             <button
               type="button"

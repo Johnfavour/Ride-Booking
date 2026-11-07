@@ -1,4 +1,5 @@
-import Link from 'next/link';
+// import Link from 'next/link';
+import { RoleLink } from '@/components/auth/RoleLink';
 import { formatNaira } from '@/lib/format';
 import { RIDE_TYPES } from '@/lib/site';
 
@@ -59,7 +60,7 @@ export default function HomePage() {
             See your fare upfront, check the forecast for your pickup time, and schedule rides ahead.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/customer/book" className="btn-primary">Book a ride</Link>
+            <RoleLink role="rider" className="btn-primary">Book a ride</RoleLink>
             <a href="#how" className="btn-ghost">How it works</a>
           </div>
         </div>
@@ -121,7 +122,7 @@ export default function HomePage() {
             <h2 className="font-display text-2xl font-bold">Drive when it suits you</h2>
             <p className="mt-2 max-w-md text-dim">Get ride requests, follow the trip, and track your earnings and ratings in one place.</p>
           </div>
-          <Link href="/driver/dashboard" className="btn-ghost">Drive with RideIn</Link>
+          <RoleLink role="driver" className="btn-ghost">Drive with RideIn</RoleLink>
         </div>
       </section>
     </>

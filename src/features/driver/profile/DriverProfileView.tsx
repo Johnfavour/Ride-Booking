@@ -12,10 +12,11 @@ import { initials } from '@/lib/format';
 import { useDriver } from '@/store/useDriver';
 import type { RideTier } from '@/types/booking';
 import type { DriverProfile } from '@/types/driver';
+import { isValidPhone, PHONE_MESSAGE } from '@/lib/validation';
 
 const schema = z.object({
   name: z.string().trim().min(2, 'Enter your full name').max(60),
-  phone: z.string().trim().regex(/^\+?[0-9 ]{7,15}$/, 'Enter a valid phone number'),
+  phone: z.string().trim().refine(isValidPhone, PHONE_MESSAGE),
   email: z.string().trim().email('Enter a valid email address'),
   vehicle: z.string().trim().min(2, 'Enter your car make and model'),
   color: z.string().trim().min(2, 'Enter the car colour'),

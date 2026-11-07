@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { RoleLink } from '@/components/auth/RoleLink';
 
 export const metadata: Metadata = {
   title: "About",
@@ -94,9 +95,9 @@ export default function AboutPage() {
       </section>
 
       <div className="mt-12 flex flex-wrap gap-3">
-        <Link href="/customer/book" className="btn-primary">
+        <RoleLink role="rider" className="btn-primary">
           Book a ride
-        </Link>
+        </RoleLink>
         <Link href="/safety" className="btn-ghost">
           How we think about safety
         </Link>
