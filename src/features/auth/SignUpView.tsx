@@ -130,7 +130,7 @@ export function SignUpView() {
           <label className="flex cursor-pointer items-start gap-3 text-sm">
             <input type="checkbox" className="mt-0.5 h-4 w-4 accent-signal" aria-invalid={!!errors.acceptDemo} {...register('acceptDemo')} />
             <span>
-              I understand this is a demo. Accounts are saved in this browser only, so I won’t use a password I use anywhere else.
+              I accept all terms and conditions, and understand that this is a demo site with simulated drivers, payments and rides.
             </span>
           </label>
           {errors.acceptDemo && <p className="field-error">{errors.acceptDemo.message}</p>}
