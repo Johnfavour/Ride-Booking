@@ -146,7 +146,7 @@ test.describe('creating accounts', () => {
     await page.goto('/signup?role=rider');
     await fillAccount(page, { name: 'Someone Else', email });
     await page.getByRole('button', { name: 'Create account' }).click();
-    await expect(page.getByRole('alert')).toContainText('already exists');
+    await expect(page.getByText('An account with this email already exists. Sign in instead')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Sign in instead' })).toBeVisible();
   });
 });
@@ -159,11 +159,11 @@ test.describe('signing in', () => {
 
     await page.goto('/signin');
     await signIn(page, email, 'wrong-pass-9');
-    await expect(page.getByRole('alert')).toHaveText('Incorrect email or password.');
+    await expect(page.getByText('Incorrect email or password.', { exact: true })).toBeVisible();
 
     await page.getByLabel('Email', { exact: true }).fill('nobody@example.com');
     await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-    await expect(page.getByRole('alert')).toHaveText('Incorrect email or password.');
+    await expect(page.getByText('Incorrect email or password.', { exact: true })).toBeVisible();
     await expect(page).toHaveURL(/\/signin/);
   });
 

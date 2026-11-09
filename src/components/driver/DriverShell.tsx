@@ -38,8 +38,12 @@ export function DriverShell({
   const trip = useDriver((s) => s.trip);
   const signOut = useAuth((s) => s.signOut);
   const [sidebarPath, setSidebarPath] = useState<string | null>(null);
-
   const sidebarOpen = sidebarPath === pathname;
+
+  const handleSignOut = () => {
+    window.location.replace(new URL('/', window.location.href).toString());
+    signOut();
+  };
 
   useEffect(() => {
     void load();
@@ -173,7 +177,7 @@ export function DriverShell({
           </div>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-            <button type="button" onClick={signOut} className="btn-ghost px-3 py-1.5 text-sm">Sign out</button>
+            <button type="button" onClick={handleSignOut} className="btn-ghost px-3 py-1.5 text-sm">Sign out</button>
 
             <button
               type="button"

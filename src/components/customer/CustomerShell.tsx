@@ -41,7 +41,6 @@ export function CustomerShell({
   const authName = useAuth((s) => s.user?.name);
   const signOut = useAuth((s) => s.signOut);
   const name = profileName || authName || '';
-
   const unread = useAccount(
     (s) => s.notifications.filter((n) => !n.read).length
   );
@@ -52,6 +51,11 @@ export function CustomerShell({
   const closeSidebar = useCallback(() => {
     setSidebarPath(null);
   }, []);
+
+  const handleSignOut = () => {
+    signOut();
+    window.location.replace(new URL('/', window.location.href).toString());
+  };
 
   useEffect(() => {
     void loadAccount();
@@ -183,7 +187,7 @@ export function CustomerShell({
               <span className="hidden sm:inline">{name || 'Guest'}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-signal font-bold text-signal-ink" aria-hidden="true">{initials(name)}</span>
             </Link>
-            <button type="button" onClick={signOut} className="btn-ghost px-3 py-1.5 text-sm">Sign out</button>
+            <button type="button" onClick={handleSignOut} className="btn-ghost px-3 py-1.5 text-sm">Sign out</button>
           </div>
         </div>
       </header>

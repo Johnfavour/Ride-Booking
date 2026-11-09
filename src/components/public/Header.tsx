@@ -16,6 +16,10 @@ export function Header() {
   const ready = useAuth((s) => s.ready);
   const user = useAuth((s) => s.user);
   const signOut = useAuth((s) => s.signOut);
+  const handleSignOut = () => {
+    signOut();
+    window.location.replace(new URL('/', window.location.href).toString());
+  };
 
   useEffect(() => { init(); }, [init]);
 
@@ -44,7 +48,7 @@ export function Header() {
         <div className="hidden items-center gap-2 md:flex">
           {signedIn ? (
             <>
-              <button type="button" className="btn-ghost py-2" onClick={signOut}>Sign out</button>
+              <button type="button" className="btn-ghost py-2" onClick={handleSignOut}>Sign out</button>
               <Link href={dashboardFor(user.role)} className="btn-primary py-2">Dashboard</Link>
             </>
           ) : (
@@ -77,7 +81,7 @@ export function Header() {
             {signedIn ? (
               <>
                 <Link href={dashboardFor(user.role)} className="btn-primary mt-2" onClick={close}>Dashboard</Link>
-                <button type="button" className="btn-ghost" onClick={signOut}>Sign out</button>
+                <button type="button" className="btn-ghost" onClick={handleSignOut}>Sign out</button>
               </>
             ) : (
               <>

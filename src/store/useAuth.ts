@@ -106,19 +106,6 @@ export const useAuth = create<AuthState>((set, get) => {
       return get().signUp({ ...demo, role });
     },
 
-    /** Ends the session, then reloads the home page so nothing from the account stays in memory. */
-    // signOut() {
-    //   authApi.clearSession();
-    //   setStorageScope('');
-    //   // In a browser, leave by reloading the home page. The state is deliberately not cleared first,
-    //   // so the access gate never sees "signed out" and starts its own redirect to the sign-in page.
-    //   if (typeof window !== 'undefined' && typeof window.location?.assign === 'function') {
-    //     window.location.assign('/');
-    //     return;
-    //   }
-    //   set({ user: null });
-    // },
-
     signOut() {
         authApi.clearSession();
         setStorageScope('');
