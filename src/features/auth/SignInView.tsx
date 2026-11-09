@@ -99,19 +99,6 @@ export function SignInView() {
       <p className="mt-6 text-center text-dim">
         New to RideIn? <Link href={signUpHref} className="font-semibold text-signal underline">Create an account</Link>
       </p>
-
-      <section className="mt-8 border-t border-line pt-6" aria-labelledby="demo-title">
-        <h2 id="demo-title" className="font-display text-base font-bold">Just looking around?</h2>
-        <p className="mt-1 text-sm text-dim">Skip the form and explore with a ready-made demo account.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <button type="button" className="btn-ghost" onClick={() => void handleDemoSignIn('rider')} disabled={busy}>
-            {demoBusy === 'rider' ? 'Opening…' : 'Use demo rider'}
-          </button>
-          <button type="button" className="btn-ghost" onClick={() => void handleDemoSignIn('driver')} disabled={busy}>
-            {demoBusy === 'driver' ? 'Opening…' : 'Use demo driver'}
-          </button>
-        </div>
-      </section>
     </div>
   );
 }
