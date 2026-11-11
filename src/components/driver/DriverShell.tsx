@@ -28,7 +28,6 @@ export function DriverShell({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  // const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const load = useDriver((s) => s.load);
   const loaded = useDriver((s) => s.loaded);
@@ -50,11 +49,6 @@ export function DriverShell({
   }, [load]);
 
   useRequestGenerator();
-
-  // Close the drawer whenever navigation changes.
-  // useEffect(() => {
-  //   setSidebarOpen(false);
-  // }, [pathname]);
 
   // Lock background scrolling while the drawer is open.
   useEffect(() => {

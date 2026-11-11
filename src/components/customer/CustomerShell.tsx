@@ -32,11 +32,9 @@ export function CustomerShell({
 }) {
   const pathname = usePathname();
 
-  // const [sidebarOpen, setSidebarOpen] = useState(false);
-
   const loadAccount = useAccount((s) => s.load);
   const loadBookings = useBookings((s) => s.load);
-  // const name = useAccount((s) => s.profile.name);
+
   const profileName = useAccount((s) => s.profile.name);
   const authName = useAuth((s) => s.user?.name);
   const signOut = useAuth((s) => s.signOut);
@@ -62,12 +60,6 @@ export function CustomerShell({
     void loadBookings();
   }, [loadAccount, loadBookings]);
 
-  // Close the mobile sidebar whenever the route changes.
-  // useEffect(() => {
-  //   setSidebarOpen(false);
-  // }, [pathname]);
-  
-
   // Prevent background scrolling while the mobile sidebar is open.
   useEffect(() => {
     if (!sidebarOpen) return;
@@ -79,11 +71,6 @@ export function CustomerShell({
       document.body.style.overflow = previousOverflow;
     };
   }, [sidebarOpen]);
-
-  // Close the sidebar with the Escape key.
-  // const closeSidebar = useCallback(() => {
-  //   setSidebarOpen(false);
-  // }, []);
 
   useEffect(() => {
     if (!sidebarOpen) return;

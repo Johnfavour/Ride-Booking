@@ -43,17 +43,6 @@ export function SignInView() {
     router.replace(safeNext(next, result.user.role));
   });
 
-//   const useDemo = async (role: Role) => {
-//     setFormError('');
-//     setDemoBusy(role);
-//     const result = await signInDemo(role);
-//     if (!result.ok) {
-//       setDemoBusy(null);
-//       return setFormError(result.error);
-//     }
-//     router.replace(safeNext(next, result.user.role));
-//   };
-
     const handleDemoSignIn = async (role: Role) => {
     setFormError('');
     setDemoBusy(role);
