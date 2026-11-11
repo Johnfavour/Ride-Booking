@@ -1,3 +1,4 @@
+
 name: CI
 
 on:
@@ -13,14 +14,16 @@ concurrency:
 jobs:
   checks:
     name: Types, lint, unit tests, build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
@@ -30,20 +33,40 @@ jobs:
   e2e:
     name: End-to-end tests
     needs: checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+
+      - name: Install Playwright browsers
+        shell: bash
+        run: |
+          for i in 1 2 3; do
+            if npx playwright install --with-deps chromium; then
+              exit 0
+            fi
+
+            if [ "$i" -lt 3 ]; then
+              echo "Installation failed. Retrying in 15 seconds..."
+              sleep 15
+            fi
+          done
+
+          echo "Playwright installation failed after 3 attempts."
+          exit 1
+
       # Playwright builds and starts the app itself (see playwright.config.ts).
       - run: npm run test:e2e
         env:
           CI: true
+
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
