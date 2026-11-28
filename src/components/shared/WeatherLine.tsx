@@ -25,3 +25,5 @@ export function WeatherLine({ title, place, date, time }: { title: string; place
     </div>
   );
 }
+
+
