@@ -12,7 +12,6 @@ interface Props {
   onClose: () => void;
 }
 
-/** Native <dialog>: focus trap, Esc to close and inert background come for free. */
 export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel = 'Keep it', onConfirm, onClose }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 

@@ -128,7 +128,7 @@ export function DriverShell({
     <div className="min-h-screen w-full min-w-0">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-signal focus:px-4 focus:py-2 focus:text-signal-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-100 focus:rounded-lg focus:bg-signal focus:px-4 focus:py-2 focus:text-signal-ink"
       >
         Skip to content
       </a>
@@ -211,7 +211,7 @@ export function DriverShell({
           className="w-full border-b border-signal/40 bg-signal/10"
         >
           <div className="page flex min-w-0 flex-col items-start gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="min-w-0 w-full break-words [overflow-wrap:anywhere] text-sm leading-relaxed text-mist sm:flex-1">
+            <p className="min-w-0 w-full wrap-anywhere text-sm leading-relaxed text-mist sm:flex-1">
               <span className="font-semibold">New ride request:</span>{' '}
               {request.pickup.label} to {request.destination.label},{' '}
               you earn{' '}
@@ -258,7 +258,7 @@ export function DriverShell({
           aria-label="Driver navigation"
           aria-hidden={!sidebarOpen}
           inert={!sidebarOpen}
-          className={`fixed inset-y-0 left-0 z-[60] flex w-[min(85vw,300px)] max-w-full flex-col overflow-hidden border-r border-line bg-panel shadow-2xl transition-transform duration-300 ease-in-out lg:hidden ${
+          className={`fixed inset-y-0 left-0 z-60 flex w-[min(85vw,300px)] max-w-full flex-col overflow-hidden border-r border-line bg-panel shadow-2xl transition-transform duration-300 ease-in-out lg:hidden ${
             sidebarOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
@@ -299,7 +299,7 @@ export function DriverShell({
                 Driver status
               </p>
 
-              <p className="mt-1 break-words text-xs text-dim">
+              <p className="mt-1 wrap-break-word text-xs text-dim">
                 {online
                   ? 'You are available for rides'
                   : 'You are currently offline'}
@@ -324,13 +324,6 @@ export function DriverShell({
 
           {/* Footer links */}
           <div className="shrink-0 space-y-2 border-t border-line p-3">
-            {/* <Link
-              href="/customer/dashboard"
-              onClick={closeSidebar}
-              className="flex items-center rounded-lg px-3 py-3 text-sm font-medium text-dim transition-colors hover:bg-raised/60 hover:text-mist"
-            >
-              Switch to rider view
-            </Link> */}
 
             <p className="px-3 text-xs text-dim">
               Every rides starts with you
@@ -341,7 +334,7 @@ export function DriverShell({
         {/* Main content */}
         <main
           id="main"
-          className="page min-w-0 w-full max-w-full [overflow-wrap:anywhere]"
+          className="page min-w-0 w-full max-w-full wrap-anywhere"
         >
           {children}
         </main>

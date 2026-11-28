@@ -88,10 +88,8 @@ export default function LeafletMap({
     [routeResult, requestKey, from, to],
   );
 
-  // Keep the existing driver visibility logic.
   const driverVisible = showsDriver(phase);
 
-  // Create the map once, and clean it up on unmount.
   useEffect(() => {
     if (!el.current) return;
 
@@ -124,8 +122,6 @@ export default function LeafletMap({
       carRef.current = null;
     };
 
-    // `from` only centres the map at creation; the layers effect handles later changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Fetch road geometry for the current pickup and destination.
@@ -154,7 +150,6 @@ export default function LeafletMap({
     return () => ctrl.abort();
   }, [from, to, requestKey]);
 
-  // Draw the route and markers, and frame them.
   useEffect(() => {
     const map = mapRef.current;
     const layers = layersRef.current;

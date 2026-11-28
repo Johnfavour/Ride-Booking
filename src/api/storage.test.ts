@@ -22,7 +22,7 @@ describe('per-account storage', () => {
     setStorageScope('alice');
     write('rides', ['alice-ride']);
     setStorageScope('bob');
-    expect(read('rides', [])).toEqual([]); // bob cannot see alice's rides
+    expect(read('rides', [])).toEqual([]);
     write('rides', ['bob-ride']);
 
     setStorageScope('alice');

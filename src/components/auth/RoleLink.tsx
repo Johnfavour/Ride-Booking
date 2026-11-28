@@ -16,8 +16,7 @@ interface Props {
 }
 
 /**
- * The "Book a ride" and "Drive with RideIn" buttons. Visitors go to the sign-up page for that role,
- * and people who are already signed in go straight to where they were headed.
+ * The "Book a ride" and "Drive with RideIn" buttons. 
  */
 export function RoleLink({ role, className, children, onClick }: Props) {
   const init = useAuth((s) => s.init);

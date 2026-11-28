@@ -1,8 +1,6 @@
 interface Props {
   data: { label: string; value: number }[];
-  /** Spoken summary, because the bars themselves are decorative */
   ariaLabel: string;
-  /** Show a label under every Nth bar (useful for 30-day charts) */
   labelEvery?: number;
   format?: (n: number) => string;
 }

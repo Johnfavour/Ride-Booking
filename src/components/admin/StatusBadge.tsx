@@ -1,5 +1,5 @@
 const STYLES: Record<string, string> = {
-  // generic
+  
   active: 'bg-ok/15 text-ok',
   completed: 'bg-ok/15 text-ok',
   paid: 'bg-ok/15 text-ok',
