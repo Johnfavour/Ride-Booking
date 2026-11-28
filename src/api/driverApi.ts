@@ -11,14 +11,14 @@ export const DEFAULT_DRIVER: DriverData = {
   trip: null,
 };
 
-/** Mock driver API backed by localStorage. Swap this file for a real backend later. */
+/** Mock driver API backed by localStorage. will swap this file for a real backend later. */
 export const driverApi = {
   async load(): Promise<DriverData> {
     await wait(250);
     return { ...DEFAULT_DRIVER, ...read<Partial<DriverData>>(KEY, {}) };
   },
   async save(data: DriverData): Promise<void> {
-    write(KEY, data); // persist first, then simulate network latency
+    write(KEY, data);
     await wait(150);
   },
   clear() {

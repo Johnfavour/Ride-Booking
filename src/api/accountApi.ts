@@ -36,7 +36,7 @@ export const accountApi = {
     return fresh;
   },
   async save(data: AccountData): Promise<void> {
-    write(KEY, data); // persist first, then simulate network latency
+    write(KEY, data); 
     await wait(150);
   },
 };

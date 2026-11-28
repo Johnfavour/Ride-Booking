@@ -1,4 +1,3 @@
-// import Link from 'next/link';
 import { RoleLink } from '@/components/auth/RoleLink';
 import { formatNaira } from '@/lib/format';
 import { RIDE_TYPES } from '@/lib/site';

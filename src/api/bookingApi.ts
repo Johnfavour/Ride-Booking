@@ -3,9 +3,7 @@ import { read, remove, wait, write } from './storage';
 
 /**
  * Mock API. It persists to localStorage and adds latency so loading and error
- * states are real. Writes happen first and the delay after, like a server that
- * saves before it replies, so a reload straight after an action never loses it.
- * When a backend exists, only the api/ folder changes.
+ * states are real. Writes happen first and the delay after.
  */
 const KEY = 'ridein:bookings:v2';
 
