@@ -8,18 +8,6 @@ A ride-booking platform built as a **frontend showcase**: a public site, a rider
 
 It began as a single form that booked a ride and showed the weather. It is now four connected experiences, with real maps, real forecasts, and a test suite around them.
 
-## Screenshots
-
-| Rider dashboard | Booking, with route preview |
-| :-: | :-: |
-| ![Rider dashboard](docs/screenshots/rider-dashboard.png) | ![Booking flow](docs/screenshots/rider-booking.png) |
-| **Live tracking** | **Driver earnings** |
-| ![Ride tracking](docs/screenshots/rider-tracking.png) | ![Driver earnings](docs/screenshots/driver-earnings.png) |
-| **Admin dashboard** | **Admin reports** |
-| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Admin reports](docs/screenshots/admin-reports.png) |
-
-<sub>Regenerate with `npm run screenshots` (needs internet for the map tiles).</sub>
-
 ## What is in it
 
 | Area | Pages | Highlights |
