@@ -46,7 +46,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <p className="page py-5 text-sm text-dim">
-          © {new Date().getFullYear()} RideIn. A frontend portfolio project: drivers, payments and rides are simulated.
+          © {new Date().getFullYear()} RideIn. drivers, payments and rides are simulated.
         </p>
       </div>
     </footer>
