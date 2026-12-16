@@ -22,12 +22,12 @@ export const signUpSchema = z
     vehicle: z.string().trim(),
     color: z.string().trim(),
     plate: z.string().trim(),
-    acceptDemo: z.boolean(),
+    // acceptDemo: z.boolean(),
   })
   .superRefine((v, ctx) => {
     const fail = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
     if (v.confirmPassword !== v.password) fail('confirmPassword', 'Passwords do not match');
-    if (!v.acceptDemo) fail('acceptDemo', 'Please confirm to continue');
+    // if (!v.acceptDemo) fail('acceptDemo', 'Please confirm to continue');
     if (v.role === 'driver') {
       if (v.vehicle.length < 2) fail('vehicle', 'Enter your car make and model');
       if (v.color.length < 2) fail('color', 'Enter the car colour');
